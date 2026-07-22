@@ -1,0 +1,1 @@
+export const pricingPage = `${location.origin}/wp-admin/edit.php?post_type=icon-list-block&page=ilb_demo_page#/pricing`;
