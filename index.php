@@ -9,8 +9,7 @@
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: icon-list
- * @fs_premium_only /freemius
- * @fs_free_only, /bplugins_sdk
+ * @fs_free_only /vendor/freemius-lite
  */
 
 // ABS PATH
@@ -25,21 +24,54 @@ if (function_exists('ilb_fs')) {
     define( 'ILB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.2.8' );
     define( 'ILB_DIR_URL', plugin_dir_url( __FILE__ ) );
     define( 'ILB_DIR_PATH', plugin_dir_path( __FILE__ ) );
-    define( 'ILB_HAS_PRO', file_exists( ILB_DIR_PATH . '/vendor/freemius/start.php' ) );
 
-    if ( ILB_HAS_PRO ) {
-        require_once ILB_DIR_PATH . 'inc/fs.php';
-    } else {
-        require_once ILB_DIR_PATH . 'includes/fs-lite.php';
+
+    if ( ! function_exists( 'ilb_fs' ) ) {
+
+        function ilb_fs() {
+
+            global $ilb_fs;
+
+            if ( ! isset( $ilb_fs ) ) {
+
+                // Load Freemius Lite SDK
+                require_once ILB_DIR_PATH . '/vendor/freemius-lite/start.php';
+
+                $ilb_fs = fs_lite_dynamic_init( array(
+                    'id'                  => '17174',
+                    'slug'                => 'icon-list-block',
+                    '__FILE__' => ILB_DIR_PATH . 'index.php',
+                    'premium_slug'        => 'icon-list-block-pro',
+                    'type'                => 'plugin',
+                    'public_key'          => 'pk_51f816736288458da2dd37c719fd3',
+
+                    // VERY IMPORTANT
+                    'is_premium'          => false,
+                    'has_premium_version' => true,
+                    'has_addons'          => false,
+                    'has_paid_plans'      => true,
+                    'menu'                => array(
+                        'slug'       => 'edit.php?post_type=icon-list-block',
+                        'first-path' => 'edit.php?post_type=icon-list-block&page=ilb_demo_page',
+                        'support'    => false,
+                    ),
+                ) );
+            }
+
+            return $ilb_fs;
+        }
+
+        // Init Freemius
+        ilb_fs();
+
+        // Signal SDK loaded
+        do_action( 'ilb_fs_loaded' );
     }
+
 
     // ... Your plugin's main file logic ...
 
-    function ilbIsPremium()
-    {
-        return ILB_HAS_PRO ? ilb_fs()->can_use_premium_code() : false;
-    }
-
+   
 
     if (!class_exists('ILBPlugin')) {
         class ILBPlugin
@@ -65,10 +97,9 @@ if (function_exists('ilb_fs')) {
                 // Custom manage column 
                 add_action('manage_icon-list-block_posts_custom_column', [$this, 'iconListManageCustomColumns'], 10, 2);
 
-                // Premium checker
-                add_action('wp_ajax_ilbPipeChecker', [$this, 'ilbPipeChecker']);
-                add_action('wp_ajax_nopriv_ilbPipeChecker', [$this, 'ilbPipeChecker']);
+
                 add_action('wp_ajax_ilbSaveUninstallOption', [$this, 'ilbSaveUninstallOption']);
+                add_action('wp_ajax_ilbGetBlocks', [$this, 'ilbGetBlocks']);
                 add_action('admin_init', [$this, 'registerSettings']);
                 add_action('rest_api_init', [$this, 'registerSettings']);
             }
@@ -160,18 +191,7 @@ if (function_exists('ilb_fs')) {
                 );
             }
 
-            function ilbPipeChecker()
-            {
-                $nonce = $_POST['_wpnonce'] ?? null;
-
-                if (!wp_verify_nonce($nonce, 'wp_ajax')) {
-                    wp_send_json_error('Invalid Request');
-                }
-
-                wp_send_json_success([
-                    'isPipe' => ilbIsPremium()
-                ]);
-            }
+     
 
             function registerSettings()
             {
@@ -208,21 +228,14 @@ if (function_exists('ilb_fs')) {
                 );
             }
 
-            function renderTemplate($content)
-            {
-                $parseBlocks = parse_blocks($content);
-                return render_block($parseBlocks[0]);
-            }
-
-
             function ilb_render_demo_page() {
                 ?>
                 <div id="ilbDashboard"
                         data-info="<?php echo esc_attr(wp_json_encode([
                             'version'=>ILB_VERSION,
-                            'isPremium' =>ilbIsPremium(),
-                            'hasPro' => ILB_HAS_PRO,
                             'licenseActiveNonce' => wp_create_nonce( 'bPlLicenseActivation' ),
+                            'action' => 'ilbGetBlocks',
+                            'nonce' => wp_create_nonce( 'ilb_admin_nonce' ),
                             'adminUrl' => admin_url(),
                             'deleteDataOnUninstall' => (bool) get_option( 'ilbDeleteDataOnUninstall', false ),
                             'uninstallNonce' => wp_create_nonce( 'ilb_save_uninstall_option' )
@@ -231,6 +244,73 @@ if (function_exists('ilb_fs')) {
 
                 </div>
                 <?php
+            }
+
+            /**
+             * Blocks that can never be turned off.
+             *
+             * `icon-list` is this plugin's own block — the one every existing post and
+             * shortcode already contains. It is flagged `required` in the dashboard
+             * registry (dashboard/utils/blocks.js), so its toggle is already locked in
+             * the UI; this is the server-side counterpart, so a stale or hand-edited
+             * option can never take it out of the inserter.
+             */
+            function ilbRequiredBlocks() {
+                return ['icon-list'];
+            }
+
+            /**
+             * The block folder names the admin has toggled OFF, as stored in the
+             * `ilbBlocks` option. Required blocks are always stripped out.
+             */
+            function ilbDisabledBlocks() {
+                $disabled_blocks = get_option('ilbBlocks', []);
+
+                if (!is_array($disabled_blocks)) {
+                    $disabled_blocks = [];
+                }
+
+                return array_values(array_diff($disabled_blocks, $this->ilbRequiredBlocks()));
+            }
+
+            /**
+             * ilbGetBlocks (AJAX) — read/write the list of DISABLED block folder names.
+             *
+             * GET  (no `data`) → returns the current `ilbBlocks` option.
+             * POST (with `data`) → overwrites it with the posted JSON array.
+             *
+             * Backs the dashboard's Blocks page (dashboard/hooks/useBlocksSettings.js).
+             * Required blocks (see ilbRequiredBlocks) are stripped before saving, so the
+             * Icon List block can never be switched off.
+             */
+            function ilbGetBlocks() {
+                $nonce = sanitize_text_field(wp_unslash($_POST['_wpnonce'] ?? ''));
+
+                if (!wp_verify_nonce($nonce, 'ilb_admin_nonce')) {
+                    wp_send_json_error('Invalid Request');
+                }
+
+                if (!current_user_can('manage_options')) {
+                    wp_send_json_error(['message' => __('You do not have permission to perform this action.', 'icon-list')], 403);
+                }
+
+                if (!isset($_POST['data'])) {
+                    wp_send_json_success($this->ilbDisabledBlocks());
+                }
+
+                $data = json_decode(sanitize_text_field(wp_unslash($_POST['data'])), true);
+
+                if (!is_array($data)) {
+                    wp_send_json_error('Invalid Data');
+                }
+
+                // Only ever store plain folder-name strings, never a required block.
+                $data = array_values(array_unique(array_map('sanitize_key', $data)));
+                $data = array_values(array_diff($data, $this->ilbRequiredBlocks()));
+
+                update_option('ilbBlocks', $data);
+
+                wp_send_json_success($data);
             }
 
             // Persist the dashboard "delete data on uninstall" toggle.
@@ -284,7 +364,5 @@ if (function_exists('ilb_fs')) {
         new ILBPlugin();
     }
 
-    if (ILB_HAS_PRO) {
-		require_once ILB_DIR_PATH . 'inc/LicenseActivation.php';
-	}
+    
 }

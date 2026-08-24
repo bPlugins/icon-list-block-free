@@ -18,23 +18,13 @@ const IconList = ({ attributes }) => {
 
 			<ul className={`lists ${theme}`}>
 				{lists?.map((list, index) => {
-					const { text = "", link = "", des = "", badgeTitle = "", theme6BtnTitle = "" } = list;
+					const { text = "", link = "" } = list;
 
-					const textEl = 'theme2' === theme ? <h3 className='text' dangerouslySetInnerHTML={{ __html: escapeHTML(text) }} /> : <p className='text' dangerouslySetInnerHTML={{ __html: escapeHTML(text) }} />
-
-					const desEl = <p className='description' dangerouslySetInnerHTML={{ __html: escapeHTML(des) }} />
-
-					const featureDesEl = <p className='featureDescription' dangerouslySetInnerHTML={{ __html: escapeHTML(text) }} />
-
-					const theme5TextSl = <h3 className='card-title' dangerouslySetInnerHTML={{ __html: escapeHTML(text) }} />
-
-					const theme5DesSl = <p className='card-description' dangerouslySetInnerHTML={{ __html: escapeHTML(des) }} />
-
-					const theme6DesSl = <p className='theme6Des' dangerouslySetInnerHTML={{ __html: escapeHTML(des) }} />
+					const textEl = <p className='text' dangerouslySetInnerHTML={{ __html: escapeHTML(text) }} />
 
 					return <LinkChecker key={index} {...{ link, isListLinkInNewTab }}>
 						<li className='list'>
-							<Themes {...{ attributes, list, textEl, desEl, featureDesEl, badgeTitle, link, theme5TextSl, theme5DesSl, theme6BtnTitle, theme6DesSl }} />
+							<Themes {...{ attributes, list, textEl }} />
 						</li>
 					</LinkChecker>
 				})}

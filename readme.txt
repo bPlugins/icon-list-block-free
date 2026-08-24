@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, shihabshamim , freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, icon list, bullet list, menu icon, list icon
 Requires at least: 6.5+
-Tested up to: 7.0
+Tested up to: 7.1
 Stable tag: 1.2.8
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -141,11 +141,11 @@ Please report security bugs found in the source code of the Icon List Block plug
 8. Theme 7
 
 
+
 == Changelog ==
 
 = 1.2.8 - 30 March 26 =
-- **Update**: Added a modern and intuitive dashboard layout..
-- **Update**: Freemius sdk latest version updated.
+- **New**: Add 11+ new blocks.
 
 = 1.2.7 - 14 March 26 =
 - **Fixed**: dataset issue fixed.
