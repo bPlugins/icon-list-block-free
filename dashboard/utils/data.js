@@ -164,11 +164,20 @@ export const welcomeInfo = (adminUrl = '') => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
- {
-  version: '1.2.8 – 24 August 26',
+     {
+  version: '1.2.9 – 05 September 26',
   type: 'new',
   list: [
-    '<strong>New:</strong> Added 11+ new blocks.'
+    '<strong>New:</strong> Added 11+ new blocks.',
+
+  ]
+},
+ {
+  version: '1.2.8 – 24 August 26',
+  type: 'update',
+  list: [
+    '<strong>Update:</strong>Added a modern and intuitive dashboard layout.',
+
   ]
 },
 {
