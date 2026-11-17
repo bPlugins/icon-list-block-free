@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Icon List Block
  * Description: Show your icon list in web.
- * Version: 1.2.9
+ * Version: 1.2.10
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -21,7 +21,7 @@ if (function_exists('ilb_fs')) {
     ilb_fs()->set_basename(true, __FILE__);
 } else {
     // Constant
-    define( 'ILB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.2.9' );
+    define( 'ILB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.2.10' );
     define( 'ILB_DIR_URL', plugin_dir_url( __FILE__ ) );
     define( 'ILB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -70,6 +70,7 @@ if (function_exists('ilb_fs')) {
 
 
     // ... Your plugin's main file logic ...
+    require_once ILB_DIR_PATH . 'includes/class-ilb-promo-banner.php';
 
    
 
@@ -363,6 +364,27 @@ if (function_exists('ilb_fs')) {
 
         new ILBPlugin();
     }
+
+    function ilbPluginActionLinks( $links, $file ) {
+        if ( plugin_basename( __FILE__ ) === $file ) {
+            $goProLink = 'https://bplugins.com/products/icon-list-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+
+            $linkText = ( current_time( 'Y-m-d' ) > '2026-12-05' )
+                ? __( 'Upgrade to Pro', 'icon-list' )
+                : __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'icon-list' );
+
+            $links['help-and-demos'] = sprintf(
+                '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+                esc_url( $goProLink ),
+                'color:#d63638;font-weight:bold;',
+                $linkText
+            );
+        }
+
+        return $links;
+    }
+
+    add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'ilbPluginActionLinks', 10, 2 );
 
     
 }

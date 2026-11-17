@@ -164,6 +164,13 @@ export const welcomeInfo = (adminUrl = '') => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
+    {
+      version: "1.2.10",
+      type: "update",
+      list: [
+        "<strong>Update</strong>: Added Black Friday & Cyber Monday (BFCM) promotional banner.",
+      ],
+    },
      {
   version: '1.2.9 – 05 September 26',
   type: 'new',
