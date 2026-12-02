@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Icon List Block
  * Description: Show your icon list in web.
- * Version: 1.2.10
+ * Version: 1.2.11
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -21,7 +21,7 @@ if (function_exists('ilb_fs')) {
     ilb_fs()->set_basename(true, __FILE__);
 } else {
     // Constant
-    define( 'ILB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.2.10' );
+    define( 'ILB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.2.11' );
     define( 'ILB_DIR_URL', plugin_dir_url( __FILE__ ) );
     define( 'ILB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -70,6 +70,7 @@ if (function_exists('ilb_fs')) {
 
 
     // ... Your plugin's main file logic ...
+    require_once ILB_DIR_PATH . 'includes/admin/Deal.php';
     require_once ILB_DIR_PATH . 'includes/class-ilb-promo-banner.php';
 
    
@@ -353,7 +354,7 @@ if (function_exists('ilb_fs')) {
                 wp_register_style('fontAwesome', ILB_DIR_URL . 'assets/css/font-awesome.min.css', [], ILB_VERSION);
                 wp_register_style('ilb-view', ILB_DIR_URL . 'build/view.css', ['fontAwesome'], ILB_VERSION);
 
-                if (isset($screen->base) && $screen->base === 'icon-list-block_page_ilb_demo_page'){
+                if (isset($screen->base) && in_array($screen->base, ['icon-list-block_page_ilb_demo_page', 'icon-list-block_page_' . \ILB\Admin\Deal::SLUG], true)){
                     wp_enqueue_script('fs', ILB_DIR_URL . 'assets/js/fs.js', [], '1');
                     wp_enqueue_style('ilb-dashboard-help', ILB_DIR_URL . 'build/dashboard.css', ['ilb-view'], ILB_VERSION);
                     wp_enqueue_script('ilb-dashboard-help', ILB_DIR_URL . 'build/dashboard.js', ['react', 'wp-api', 'react-dom', 'wp-components', 'fs', 'wp-util'], ILB_VERSION);
@@ -367,18 +368,25 @@ if (function_exists('ilb_fs')) {
 
     function ilbPluginActionLinks( $links, $file ) {
         if ( plugin_basename( __FILE__ ) === $file ) {
-            $goProLink = 'https://bplugins.com/products/icon-list-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
-
-            $linkText = ( current_time( 'Y-m-d' ) > '2026-12-05' )
-                ? __( 'Upgrade to Pro', 'icon-list' )
-                : __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'icon-list' );
-
-            $links['help-and-demos'] = sprintf(
-                '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
-                esc_url( $goProLink ),
-                'color:#d63638;font-weight:bold;',
-                $linkText
-            );
+            if ( \ILB\Admin\Deal::isActive() ) {
+                $links['help-and-demos'] = sprintf(
+                    '<a href="%s" style="%s">%s</a>',
+                    esc_url( \ILB\Admin\Deal::url() ),
+                    'color: #dc2626; font-weight: 700;',
+                    sprintf(
+                        /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                        __( 'Get Pro Now and Save %s in this BFCM!', 'icon-list' ),
+                        \ILB\Admin\Deal::offText()
+                    )
+                );
+            } else {
+                $links['help-and-demos'] = sprintf(
+                    '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+                    esc_url( 'https://bplugins.com/products/icon-list-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026' ),
+                    'color:#d63638;font-weight:bold;',
+                    __( 'Upgrade to Pro', 'icon-list' )
+                );
+            }
         }
 
         return $links;

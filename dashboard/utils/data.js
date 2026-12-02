@@ -1,3 +1,5 @@
+import { __, sprintf } from '@wordpress/i18n';
+
 const slug = "icon-list-block";
 
 export const dashboardInfo = (info) => {
@@ -164,6 +166,13 @@ export const welcomeInfo = (adminUrl = '') => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
+    {
+      version: "1.2.11 - 02 December, 2026",
+      type: "new",
+      list: [
+        "<strong>New:</strong> Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.",
+      ],
+    },
     {
       version: "1.2.10",
       type: "update",
@@ -398,3 +407,52 @@ export const pricingInfo = {
     selected: 3, // choose from licenses item
   }
 }
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (ILB\Admin\Deal).
+export const dealPageInfo = (info) => {
+  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+  return {
+    name: 'Icon List Block',
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __('Black Friday · Cyber Monday', 'icon-list'),
+      licenses: [1, 3, null],
+      featured: 'unlimited',
+      cycles: ['lifetime'],
+      hero: {
+        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock ready-made themes, item badges and animated icon pulses.', 'icon-list')
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: 'lifetime',
+        items: [
+          { title: __('Ready-Made Themes', 'icon-list'), description: __('Pick a preferred theme for any list', 'icon-list') },
+          { title: __('List Item Backgrounds', 'icon-list'), description: __('Add a background to each list item', 'icon-list') },
+          { title: __('Item Badges', 'icon-list'), description: __('Badge titles with show/hide per item', 'icon-list') },
+          { title: __('Badge Styling', 'icon-list'), description: __('Badge text styles, color and background', 'icon-list') },
+          { title: __('Animated Icon Pulse', 'icon-list'), description: __('Pulse color with a blurred background', 'icon-list') },
+          { title: __('Custom Grid Layouts', 'icon-list'), description: __('Set theme grids and add grid styles', 'icon-list') }
+        ]
+      },
+      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+      supportUrl: 'https://bplugins.com/support/',
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __('Sale ends %s. Prices are in USD.', 'icon-list'),
+        endDate
+      )
+    }
+  };
+};

@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, icon list, bullet list, menu icon, list icon
 Requires at least: 6.5+
 Tested up to: 7.1
-Stable tag: 1.2.10
+Stable tag: 1.2.11
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -154,6 +154,9 @@ Please report security bugs found in the source code of the Icon List Block plug
 
 
 == Changelog ==
+= 1.2.11 - 02 December 26 =
+- **New**: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
+
 = 1.2.10 =
 * Added Black Friday & Cyber Monday (BFCM) promotional banner.
 

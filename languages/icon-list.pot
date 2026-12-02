@@ -2,20 +2,22 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Icon List Block 1.2.8\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/icon-list-block-pro\n"
+"Project-Id-Version: Icon List Block 1.2.11\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/icon-list-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-30T02:46:25+00:00\n"
+"POT-Creation-Date: 2026-12-02T03:17:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: icon-list\n"
 
 #. Plugin Name of the plugin
 #: index.php
+#: includes/class-ilb-promo-banner.php:395
+#: includes/class-ilb-promo-banner.php:399
 msgid "Icon List Block"
 msgstr ""
 
@@ -32,6 +34,180 @@ msgstr ""
 #. Author URI of the plugin
 #: index.php
 msgid "https://bplugins.com"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:93
+#, php-format
+msgid "up to %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:95
+#, php-format
+msgid "%d%%"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:122
+#, php-format
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:124
+#, php-format
+msgid "%d%% OFF"
+msgstr ""
+
+#: includes/admin/Deal.php:128
+msgid "Black Friday Deal"
+msgstr ""
+
+#: includes/admin/Deal.php:129
+msgid "Black Friday"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/class-ilb-promo-banner.php:417
+#, php-format
+msgid "Icon List Block Biggest Black Friday Sale Is Live – Save %s!"
+msgstr ""
+
+#: includes/class-ilb-promo-banner.php:429
+msgid "Create beautiful icon lists with Font Awesome icons, custom colors, and advanced styling options for your WordPress content."
+msgstr ""
+
+#: includes/class-ilb-promo-banner.php:441
+msgid "Pro Icon Styles"
+msgstr ""
+
+#: includes/class-ilb-promo-banner.php:446
+msgid "Advanced Customization"
+msgstr ""
+
+#: includes/class-ilb-promo-banner.php:451
+msgid "Animation Effects"
+msgstr ""
+
+#: includes/class-ilb-promo-banner.php:456
+msgid "Priority Support"
+msgstr ""
+
+#: includes/class-ilb-promo-banner.php:469
+msgid "Unlock PRO Features →"
+msgstr ""
+
+#: includes/class-ilb-promo-banner.php:479
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-ilb-promo-banner.php:480
+msgid "Dismiss banner"
+msgstr ""
+
+#: index.php:296
+#: index.php:328
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: index.php:324
+msgid "Invalid security token."
+msgstr ""
+
+#: index.php:339
+msgid "Data deletion enabled."
+msgstr ""
+
+#: index.php:340
+msgid "Data will be preserved on uninstall."
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: index.php:378
+#, php-format
+msgid "Get Pro Now and Save %s in this BFCM!"
+msgstr ""
+
+#: index.php:387
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:429
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:434
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock ready-made themes, item badges and animated icon pulses."
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:440
+msgid "Ready-Made Themes"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:440
+msgid "Pick a preferred theme for any list"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:441
+msgid "List Item Backgrounds"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:441
+msgid "Add a background to each list item"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:442
+msgid "Item Badges"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:442
+msgid "Badge titles with show/hide per item"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:443
+msgid "Badge Styling"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:443
+msgid "Badge text styles, color and background"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:444
+msgid "Animated Icon Pulse"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:444
+msgid "Pulse color with a blurred background"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:445
+msgid "Custom Grid Layouts"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:445
+msgid "Set theme grids and add grid styles"
+msgstr ""
+
+#. translators: %s: Last day of the sale.
+#: build/dashboard.js:1
+#: dashboard/utils/data.js:453
+#, js-format
+msgid "Sale ends %s. Prices are in USD."
 msgstr ""
 
 #: build/block.json
