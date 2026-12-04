@@ -78,7 +78,7 @@ if (function_exists('ilb_fs')) {
     if (!class_exists('ILBPlugin')) {
         class ILBPlugin
         {
-            public function __construct()
+        public function __construct()
             {
                 add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
                 add_action('init', [$this, 'onInit']);
