@@ -16,7 +16,7 @@ import { generalStyleTabs } from '../../../utils/options';
 import { produce } from 'immer';
 
 const Settings = ({ attributes, setAttributes, updateList, activeIndex, setActiveIndex }) => {
-	const { isTitle = true, isDesc = true, lists = [], isListLinkInNewTab = false, width = "", background = {}, padding = {}, border = {}, shadow = {}, position = "", headerMargin = {}, titleColor = "", descTypo = {}, descColor = "", isHeaderSep = true, headerSep = {}, listIconSize = 22, listIconColors = {}, listTextTypo = {}, themes = {},  featureTypo = {}, iconUploadButton = {}, uploadListIconSize = 36 } = attributes;
+	const { isTitle = true, isDesc = true, lists = [], isListLinkInNewTab = false, width = "", background = {}, padding = {}, border = {}, shadow = {}, position = "", headerMargin = {}, titleColor = "", descTypo = {}, descColor = "", isHeaderSep = true, headerSep = {}, listIconSize = 22, listIconColors = {}, listTextTypo = {}, themes = {},  featureTypo = {}, iconUploadButton = {}, uploadListIconSize = 36 ,listTextColor} = attributes;
 
 	
 	const { setIconUpload = "" } = iconUploadButton;
@@ -195,7 +195,7 @@ const Settings = ({ attributes, setAttributes, updateList, activeIndex, setActiv
 
 
 						
-													<AdvertiseCard planLink="/wp-admin/edit.php?post_type=icon-list-block&page=ilb_demo_page#/pricing" />
+							<AdvertiseCard planLink="/wp-admin/edit.php?post_type=icon-list-block&page=ilb_demo_page#/pricing" />
 
 
 
@@ -224,7 +224,9 @@ const Settings = ({ attributes, setAttributes, updateList, activeIndex, setActiv
 						{
 							"default" === theme && <Typography label={__('Text Typography:', 'icon-list')} value={listTextTypo} onChange={val => setAttributes({ listTextTypo: val })} defaults={{ fontSize: { desktop: 18, tablet: 15, mobile: 15 }, fontWeight: 500 }} />
 						}
-
+{
+							"default" === theme && <ColorControl label={__('Text Color:', 'icon-list')} value={listTextColor} onChange={val => setAttributes({ listTextColor: val })} defaultColor='#828282' />
+						}
 						
 
 					</PanelBody>

@@ -167,6 +167,13 @@ export const welcomeInfo = (adminUrl = '') => ({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
+      version: "1.2.12 - 04 December, 2026",
+      type: "new",
+      list: [
+        "<strong>New:</strong> Added Text Color control for list items in the default theme.",
+      ],
+    },
+    {
       version: "1.2.11 - 02 December, 2026",
       type: "new",
       list: [
