@@ -15,60 +15,60 @@ $primaryColor: #4527a4;
 		padding: 30px 25px;
 		box-shadow: 0px 0px 10px 0px #4527a480;
 
-		&.left {
-			.header {
+		&.ilbIconList--left {
+			.ilbIconList__header {
 				justify-items: start;
 			}
 		}
 
-		&.center {
+		&.ilbIconList--center {
 			text-align: center;
 
-			.header {
+			.ilbIconList__header {
 				justify-items: center;
 			}
 
-			ul.lists {
+			ul.ilbIconList__lists {
 				display: inline-block;
 			}
 		}
 
-		&.right {
-			.header {
+		&.ilbIconList--right {
+			.ilbIconList__header {
 				justify-items: end;
 			}
 
-			ul.lists .list {
+			ul.ilbIconList__lists .ilbIconList__list {
 				flex-direction: row-reverse;
 			}
 		}
 
-		.header {
+		.ilbIconList__header {
 			display: grid;
 			height: min-content;
 			margin-bottom: 30px;
 
-			.title,
-			.description {
+			.ilbIconList__title,
+			.ilbIconList__description {
 				margin: 0 0 5px 0;
 				text-align: initial;
 				width: auto;
 			}
 
-			.title {
+			.ilbIconList__title {
 				font-size: 30px;
 				font-weight: 700;
 				text-transform: uppercase;
 				color: #4527a4;
 			}
 
-			.description {
+			.ilbIconList__description {
 				font-size: 18px;
 				font-weight: 500;
 				color: #828282;
 			}
 
-			.separator {
+			.ilbIconList__separator {
 				width: 20%;
 				text-align: initial;
 				display: inline-block;
@@ -76,22 +76,22 @@ $primaryColor: #4527a4;
 			}
 		}
 
-		ul.lists {
+		ul.ilbIconList__lists {
 			list-style-type: none;
 			padding: 0;
 			margin: 0;
 
-			.link {
+			.ilbIconList__link {
 				text-decoration: none;
 
-				li.list {
+				li.ilbIconList__list {
 					padding-bottom: 7px;
 				}
 			}
 		}
 
 		// Theme: Default Style Here
-		ul.default {
+		ul.ilbIconList__lists--default {
 			list-style-type: none;
 			padding: 0;
 			margin: 0;
@@ -106,7 +106,7 @@ $primaryColor: #4527a4;
 					margin-bottom: 8px;
 				}
 
-				.icon {
+				.ilbIconList__icon {
 					font-size: 18px;
 					font-style: normal;
 					width: 30px;
@@ -119,12 +119,12 @@ $primaryColor: #4527a4;
 					border-radius: 50%;
 				}
 
-				.link {
+				.ilbIconList__link {
 					display: inline-block;
 					text-decoration: none;
 				}
 
-				.text {
+				.ilbIconList__text {
 					max-width: calc(100% - 45px);
 					text-align: left;
 					color: #828282;

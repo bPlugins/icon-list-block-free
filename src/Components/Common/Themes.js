@@ -7,7 +7,7 @@ const Themes = ({ attributes, list, textEl }) => {
 
 	const { icon = {}, uploadIconUrl = '' } = list;
 
-	const iconEl = icon?.class && <i className={`icon ${icon?.class}`} />
+	const iconEl = icon?.class && <i className={`ilbIconList__icon ${icon?.class}`} />
 
 
 	switch (theme) {

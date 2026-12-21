@@ -40,24 +40,24 @@ const Edit = props => {
 			<Style attributes={attributes} id={id} />
 
 
-			<div className={`${prefix} ${position}`}>
+			<div className={`${prefix}${position ? ` ${prefix}--${position}` : ''}`}>
 
-				{isTitle || isDesc ? <div className='header'>
-					{isTitle && <RichText className='title' tagName='h3' value={title} onChange={val => setAttributes({ title: val })} placeholder={__('Title', 'icon-list-block')} inlineToolbar />}
+				{isTitle || isDesc ? <div className='ilbIconList__header'>
+					{isTitle && <RichText className='ilbIconList__title' tagName='h3' value={title} onChange={val => setAttributes({ title: val })} placeholder={__('Title', 'icon-list-block')} inlineToolbar />}
 
-					{isDesc && <RichText className='description' tagName='p' value={desc} onChange={val => setAttributes({ desc: val })} placeholder={__('Description', 'icon-list-block')} inlineToolbar />}
+					{isDesc && <RichText className='ilbIconList__description' tagName='p' value={desc} onChange={val => setAttributes({ desc: val })} placeholder={__('Description', 'icon-list-block')} inlineToolbar />}
 
-					{isHeaderSep && <span className='separator' />}
+					{isHeaderSep && <span className='ilbIconList__separator' />}
 				</div> : null}
 
-				<ul className={`lists ${theme}`}>
+				<ul className={`ilbIconList__lists ilbIconList__lists--${theme}`}>
 					{lists?.map((list, index) => {
 						const { text = '' } = list;
 
-						const textEl = <RichText className='text' tagName='p' value={text} onChange={val => updateList('text', val)} placeholder={__('Text', 'icon-list-block')} inlineToolbar allowedFormats={['core/bold', 'core/italic', 'core/link']} />
+						const textEl = <RichText className='ilbIconList__text' tagName='p' value={text} onChange={val => updateList('text', val)} placeholder={__('Text', 'icon-list-block')} inlineToolbar allowedFormats={['core/bold', 'core/italic', 'core/link']} />
 
 
-						return <li key={index} className={`list ${index === activeIndex ? 'ilbNowEditing' : ''}`} onClick={() => setActiveIndex(index)}>
+						return <li key={index} className={`ilbIconList__list ${index === activeIndex ? 'ilbNowEditing' : ''}`} onClick={() => setActiveIndex(index)}>
 							<Themes {...{ attributes, list, textEl }} />
 						</li>
 					})}

@@ -36,11 +36,11 @@ const Style = ({ attributes, id }) => {
 	const iconListSl = `${mainSl} .${prefix}`;
 
 
-	const headerSl = `${iconListSl} .header`;
+	const headerSl = `${iconListSl} .ilbIconList__header`;
 
-	const listItemsBgSl = `${iconListSl} ul.lists li.list`;
+	const listItemsBgSl = `${iconListSl} ul.ilbIconList__lists li.ilbIconList__list`;
 
-	const defaultImgSl = `${iconListSl} ul.lists li.list`;
+	const defaultImgSl = `${iconListSl} ul.ilbIconList__lists li.ilbIconList__list`;
 
 
 	const iconSize = 30 < listIconSize ? listIconSize + listIconSize / 2 : listIconSize + listIconSize / 1.5;
@@ -51,9 +51,9 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS('', titleTypo)?.googleFontLink}
 		${getTypoCSS('', descTypo)?.googleFontLink}
 		${getTypoCSS('', listTextTypo)?.googleFontLink}
-		${getTypoCSS(`${headerSl} .title`, titleTypo)?.styles}
-		${getTypoCSS(`${headerSl} .description`, descTypo)?.styles}
-		${getTypoCSS(`${iconListSl} ul.lists .text`, listTextTypo)?.styles}
+		${getTypoCSS(`${headerSl} .ilbIconList__title`, titleTypo)?.styles}
+		${getTypoCSS(`${headerSl} .ilbIconList__description`, descTypo)?.styles}
+		${getTypoCSS(`${iconListSl} ul.ilbIconList__lists .ilbIconList__text`, listTextTypo)?.styles}
 
 
 		${defaultImgSl} img{
@@ -76,22 +76,22 @@ const Style = ({ attributes, id }) => {
 		${headerSl}{
 			margin: ${getSpaceCSS(headerMargin)};
 		}
-		${headerSl} .title{
+		${headerSl} .ilbIconList__title{
 			color: ${titleColor};
 		}
-		${headerSl} .description{
+		${headerSl} .ilbIconList__description{
 			color: ${descColor};
 		}
-		${headerSl} .separator{
+		${headerSl} .ilbIconList__separator{
 			${separatorCSS}
 		}
-		${iconListSl} ul.lists .icon{
+		${iconListSl} ul.ilbIconList__lists .ilbIconList__icon{
 		    font-size: ${listIconSize}px;
 			width: ${iconSize}px;
 			height: ${iconSize}px;
 			${setIconUpload === "select" && getColorsCSS(listIconColors)}
 		}
-		${iconListSl} ul.lists .text{
+		${iconListSl} ul.ilbIconList__lists .ilbIconList__text{
 			max-width: calc(100% - ${iconSize + 15}px);
 			color: ${listTextColor};
 		}
