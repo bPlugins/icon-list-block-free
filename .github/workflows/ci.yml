@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [development, test, main]
+  pull_request:
+    branches: [development, test, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phpcs:
+    name: PHPCS (WordPress Coding Standards)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: cs2pr
+
+      - name: Install PHPCS + WPCS + PHPCompatibilityWP
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress \
+            squizlabs/php_codesniffer:^3.10 \
+            wp-coding-standards/wpcs:^3.1 \
+            phpcompatibility/phpcompatibility-wp:"*" \
+            dealerdirect/phpcodesniffer-composer-installer:^1.0
+          echo "$(composer global config bin-dir --absolute --quiet)" >> "$GITHUB_PATH"
+
+      - name: Run PHPCS
+        run: phpcs --standard=phpcs.xml.dist --report-full --report-checkstyle=./phpcs-report.xml --runtime-set ignore_warnings_on_exit 1
+
+      - name: Annotate PR with PHPCS results
+        if: ${{ always() && github.event_name == 'pull_request' && hashFiles('phpcs-report.xml') != '' }}
+        run: cs2pr ./phpcs-report.xml --graceful-warnings
+
+  plugin-check:
+    name: WordPress Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare distributable plugin
+        run: |
+          mkdir -p dist/icon-list-block
+          rsync -a ./ dist/icon-list-block/ \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='dist' \
+            --exclude='node_modules' \
+            --exclude='src' \
+            --exclude='.eslintrc.js' \
+            --exclude='.gitignore' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='webpack.config.js' \
+            --exclude='phpcs.xml.dist' \
+            --exclude='todo.txt' \
+            --exclude='readme.md' \
+            --exclude='.DS_Store'
+
+      - name: Run Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: './dist/icon-list-block'
