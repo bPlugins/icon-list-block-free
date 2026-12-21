@@ -7,7 +7,7 @@
  *
  * Also removed (version 1.2.13): unquoted and valueless attributes (onclick=…), links whose address is not
  * http(s), mailto, tel, relative or #, and styles that load or run something (url(), expression(), @import,
- * javascript:).
+ * javascript:, and since the release after 1.2.13 also src(), image(), cross-fade(), element() and paint()).
  */
 const allowedTags = ['b', 'strong', 'i', 'em', 'span', 'a', 'br'];
 const allowedAttrs = ['style', 'href', 'target', 'rel', 'class'];
@@ -28,7 +28,7 @@ const isSafeHref = (value) => {
 	return !scheme || safeProtocols.includes(scheme[1].toLowerCase());
 };
 
-const isSafeStyle = (value) => !/(?:url|expression|image-set|-moz-binding|behavior)\s*\(|@import|javascript:|behavior\s*:/i.test(decodeEntities(value).replace(/\\/g, ''));
+const isSafeStyle = (value) => !/(?:url|src|image|image-set|cross-fade|element|paint|expression|-moz-binding|behavior)\s*\(|@import|javascript:|behavior\s*:/i.test(decodeEntities(value).replace(/\\/g, ''));
 
 const isSafeAttr = (name, value) => {
 	switch (name) {

@@ -1,10 +1,5 @@
 $primaryColor: #4527a4;
 
-// Dashicon
-.dashicons {
-	font-family: dashicons !important;
-}
-
 // Block Directory
 .wp-block-ilb-icon-list {
 	text-align: center;
@@ -101,11 +96,6 @@ $primaryColor: #4527a4;
 			padding: 0;
 			margin: 0;
 
-			.content {
-				max-width: 90%;
-				padding: 10px;
-			}
-
 			li {
 				display: flex;
 				align-items: center;
@@ -153,5 +143,18 @@ $primaryColor: #4527a4;
 			}
 		}
 
+	}
+}
+
+// Font Awesome 7 has no class for two icons that Font Awesome 6 had, and older icon pickers offered both.
+// Saved list items keep showing an icon: arrow-turn-right was another name of "share" (same glyph);
+// vector-square was dropped from Font Awesome Free 7, draw-polygon is the closest icon.
+.wp-block-ilb-icon-list {
+	.fa-arrow-turn-right {
+		--fa: #{unquote("\"\\f064\"")};
+	}
+
+	.fa-vector-square {
+		--fa: #{unquote("\"\\f5ee\"")};
 	}
 }

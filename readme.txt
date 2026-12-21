@@ -312,7 +312,7 @@ The block source is in `src/`, the admin dashboard source in `dashboard/` and th
 
 Bundled third-party code and fonts:
 
-* Font Awesome Free 6.4.2 (`assets/`): icons CC BY 4.0, fonts SIL OFL 1.1, code MIT: https://fontawesome.com/license/free
+* Font Awesome Free 7.3.1 (`assets/`): icons CC BY 4.0, fonts SIL OFL 1.1, code MIT: https://fontawesome.com/license/free
 * bpl-tools (bPlugins), GPL-2.0-or-later: https://github.com/bPlugins/bpl-tools
 * Immer, MIT: https://github.com/immerjs/immer
 * React Router, MIT: https://github.com/remix-run/react-router

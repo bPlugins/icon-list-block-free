@@ -22,7 +22,9 @@ const rules = [
 	{ files: /\.css$/, re: /@import\s*(url\()?\s*['"]?https?:/, why: 'remote CSS @import' },
 	{ files: /\.js$/, re: /createElement\(\s*["']iframe["']\s*\)|<iframe/, why: 'iframe embed' },
 	{ files: /\.map$/, re: /./, why: 'source map from a dev build (run npm run build)' },
-	{ files: /\.php$/, re: /freemius|fs_lite|ilb_fs\s*\(\s*\)\s*->|PromoBanner|bfcm|Admin\\Deal/i, why: 'Freemius SDK or sale banner code' },
+	{ files: /\.php$/, re: /freemius|fs_lite|ilb_fs\s*\(\s*\)\s*->|PromoBanner|bfcm|Admin\\Deal/i, why: 'Freemius SDK or sale banner code', except: /^includes\/class-iconlistblock-cleanup\.php$/ },
+	// The one-time cleanup names the options Freemius Lite left behind in order to delete them; it may not load or call anything.
+	{ files: /class-iconlistblock-cleanup\.php$/, re: /\b(require|include)(_once)?\b|fs_lite_dynamic_init|wp_remote_|wp_safe_remote_/, why: 'the cleanup only deletes options; it must not load the SDK or make requests' },
 ];
 
 const files = [
@@ -36,7 +38,7 @@ for (const file of files) {
 	const rel = path.relative(root, file).split(path.sep).join('/');
 	const text = /\.(js|css|php|map)$/.test(file) ? fs.readFileSync(file, 'utf8') : '';
 	for (const rule of rules) {
-		if (rule.files.test(file) && rule.re.test(text)) {
+		if (rule.files.test(file) && !(rule.except && rule.except.test(rel)) && rule.re.test(text)) {
 			errors.push(`${rel}: ${rule.why}`);
 		}
 	}

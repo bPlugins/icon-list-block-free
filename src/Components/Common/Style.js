@@ -17,6 +17,21 @@ const Style = ({ attributes, id }) => {
 	const uploadListIconSize = Number.isFinite(attributes.uploadListIconSize) ? attributes.uploadListIconSize : 36;
 	const { setIconUpload = "" } = iconUploadButton;
 
+	// bpl-tools getShadowCSS() and getSeparatorCSS() print their parts as they are, so each text part is
+	// cleaned like the values above. The saved attributes are not changed, and every real length, style and
+	// colour prints exactly as before. A part left unset keeps the bpl-tools default.
+	const cleanPart = value => 'string' === typeof value ? sanitizeCSSValue(value) : value;
+	const cleanParts = (object, keys) => keys.reduce((parts, key) => (undefined === parts[key] ? parts : { ...parts, [key]: cleanPart(parts[key]) }), object);
+	const isClean = (object, keys) => keys.every(key => 'string' !== typeof object[key] || cleanPart(object[key]) === object[key].trim());
+
+	const shadowParts = ['hOffset', 'vOffset', 'blur', 'spreed', 'color'];
+	const shadowObject = 'object' === typeof shadow && shadow ? shadow : {};
+	// A shadow with a part that is not a CSS value prints the block's default shadow (block.json) instead.
+	const shadowCSS = isClean(shadowObject, shadowParts) ? getShadowCSS(cleanParts(shadowObject, shadowParts)) : getShadowCSS({ blur: '10px', color: '#4527a480' });
+
+	// headerSep can be `true` (no separator settings saved); getSeparatorCSS() then uses its defaults, as before.
+	const separatorCSS = 'object' === typeof headerSep && headerSep ? getSeparatorCSS(cleanParts(headerSep, ['height', 'style', 'color'])) : getSeparatorCSS(headerSep);
+
 	const mainSl = `#${id}`;
 	const iconListSl = `${mainSl} .${prefix}`;
 
@@ -53,7 +68,7 @@ const Style = ({ attributes, id }) => {
 			${getBackgroundCSS(background)}
 			padding: ${getSpaceCSS(padding)};
 			${getBorderCSS(border)}
-			box-shadow: ${getShadowCSS(shadow)};
+			box-shadow: ${shadowCSS};
 		}
 		${listItemsBgSl}{
 			${getBackgroundCSS(listItemsBgColor)}
@@ -68,7 +83,7 @@ const Style = ({ attributes, id }) => {
 			color: ${descColor};
 		}
 		${headerSl} .separator{
-			${getSeparatorCSS(headerSep)}
+			${separatorCSS}
 		}
 		${iconListSl} ul.lists .icon{
 		    font-size: ${listIconSize}px;

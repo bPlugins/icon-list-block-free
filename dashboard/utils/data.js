@@ -261,17 +261,6 @@ export const welcomeInfo = (adminUrl = '') => ({
   ],
   changelogsLimit: 6,
   changelogsReadMoreLabel: 'View More Changelogs',
-
-  proFeatures: [
-    'Select the theme of your choice to personalize your experience and give your website the look and feel that suits your style',
-    'Customize the background of your list items to enhance their appearance and match your design preferences',
-    'Toggle the visibility of URL icons for list items, allowing you to show or hide them based on your design needs',
-    'Enable or disable badges for list items to highlight specific content or keep the design clean and simple',
-    'Set variant styles for the animated pulse effect to draw attention and enhance visual engagement',
-    'Upload and use custom images to personalize your list items and make your content stand out',
-    'Customize grid layouts for themes to organize and display your list items with precision and style',
-    'Exclusive smooth effects available only in Pro'
-  ],
 });
 
 export const demoInfo = {

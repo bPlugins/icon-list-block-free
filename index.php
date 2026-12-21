@@ -51,18 +51,8 @@ if ( ! $iconlistblock_pro_active && ! defined( 'ICONLISTBLOCK_VERSION' ) ) {
 	define( 'ICONLISTBLOCK_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'ICONLISTBLOCK_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
-	// Names used by version 1.2.12 and earlier, kept for code that reads them.
-	if ( ! defined( 'ILB_VERSION' ) ) {
-		define( 'ILB_VERSION', ICONLISTBLOCK_VERSION );
-	}
-	if ( ! defined( 'ILB_DIR_URL' ) ) {
-		define( 'ILB_DIR_URL', ICONLISTBLOCK_DIR_URL );
-	}
-	if ( ! defined( 'ILB_DIR_PATH' ) ) {
-		define( 'ILB_DIR_PATH', ICONLISTBLOCK_DIR_PATH );
-	}
-
 	require_once ICONLISTBLOCK_DIR_PATH . 'includes/class-iconlistblock-settings.php';
+	require_once ICONLISTBLOCK_DIR_PATH . 'includes/class-iconlistblock-cleanup.php';
 
 	/**
 	 * Registers the block, the "Icon List" shortcode post type, the shortcode and the dashboard.
@@ -105,9 +95,9 @@ if ( ! $iconlistblock_pro_active && ! defined( 'ICONLISTBLOCK_VERSION' ) ) {
 		 * @return void
 		 */
 		public function register_block() {
-			// Font Awesome Free 6.4.2 (icons used by the list items). Registered before the block so the
+			// Font Awesome Free 7.3.1 (icons used by the list items). Registered before the block so the
 			// block.json "style" can depend on it, on the front end and inside the editor iframe.
-			wp_register_style( 'icon-list-block-fontawesome', ICONLISTBLOCK_DIR_URL . 'assets/css/font-awesome.min.css', [], '6.4.2' );
+			wp_register_style( 'icon-list-block-fontawesome', ICONLISTBLOCK_DIR_URL . 'assets/css/font-awesome.min.css', [], '7.3.1' );
 
 			register_block_type( ICONLISTBLOCK_DIR_PATH . 'build' );
 

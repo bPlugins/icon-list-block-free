@@ -1,7 +1,6 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
 import { PanelBody, PanelRow, TabPanel, RangeControl, TextControl, ToggleControl, __experimentalUnitControl as UnitControl, Button, Dashicon } from '@wordpress/components';
-import { withSelect } from '@wordpress/data';
 
 
 // Settings Components
@@ -243,12 +242,4 @@ const Settings = ({ attributes, setAttributes, updateList, activeIndex, setActiv
 
 
 
-export default withSelect((select) => {
-	const { getDeviceType } = select('core/editor');
-	const { getSite } = select('core');
-
-	return {
-		device: getDeviceType()?.toLowerCase(),
-		siteURL: getSite()?.url || 'hello'
-	}
-})(Settings);
+export default Settings;

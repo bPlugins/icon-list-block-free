@@ -52,6 +52,14 @@ module.exports = {
 				enforce: 'pre',
 				use: [path.resolve(__dirname, 'tools/add-text-domain-loader.js')],
 			},
+			// bpl-tools ColorsControl swatches: saved colours pass sanitizeCSSValue() before they reach
+			// ColorIndicator's style="background: …". See tools/safe-color-indicator-loader.js.
+			{
+				test: /[\\/]Components[\\/]ColorsControl[\\/]ColorsControl\.js$/,
+				include: path.resolve(__dirname, '../bpl-tools'),
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'tools/safe-color-indicator-loader.js')],
+			},
 		],
 	},
 	plugins: [

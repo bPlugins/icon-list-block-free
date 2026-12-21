@@ -1,5 +1,5 @@
 {
-	"_comment": "Locked old-user contract for ilb/icon-list. CI fails if any of these change. Update ONLY with explicit owner authorization (see .claude/DEVELOPMENT-RULES.md). New attributes may be added freely. 1.2.13 (approved in the WP.org fix plan, decision D7): the four default list items' uploadIconUrl changed from i.ibb.co.com images to \"\" (remote, non-GPL images); apiVersion 2 -> 3 (dynamic block, saved content unchanged).",
+	"_comment": "Locked old-user contract for ilb/icon-list. CI fails if any of these change. Update ONLY with explicit owner authorization (see .claude/DEVELOPMENT-RULES.md). New attributes may be added freely. 1.2.13 (approved in the WP.org fix plan, decision D7): the four default list items' uploadIconUrl changed from i.ibb.co.com images to \"\" (remote, non-GPL images); apiVersion 2 -> 3 (dynamic block, saved content unchanged). After 1.2.13 (WP.org check STD-7, approved by the owner): align has no default (was \"\"), so a block without wide/full alignment no longer gets the generic wrapper class \"align\"; saved \"wide\"/\"full\" values are unchanged and keep alignwide/alignfull.",
 	"name": "ilb/icon-list",
 	"apiVersion": 3,
 	"supports": {
@@ -11,8 +11,7 @@
 	},
 	"attributes": {
 		"align": {
-			"type": "string",
-			"default": ""
+			"type": "string"
 		},
 		"isTitle": {
 			"type": "boolean",
