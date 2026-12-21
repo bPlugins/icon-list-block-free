@@ -1,9 +1,20 @@
 import { getBackgroundCSS, getBorderCSS, getColorsCSS, getSeparatorCSS, getShadowCSS, getSpaceCSS, getTypoCSS } from '../../../../bpl-tools/utils/getCSS';
+import { sanitizeCSSValue } from '../../../../bpl-tools/utils/common';
 
 import { prefix } from '../../utils/data';
 
 const Style = ({ attributes, id }) => {
-	const { alignment = "", width = "", background = {}, padding = {}, border = {}, shadow = {}, headerMargin = {}, titleTypo = {}, titleColor = "", descTypo = {}, descColor = "", headerSep = true, listIconSize = 22, listIconColors = {}, listTextTypo = {}, listTextColor = "", listItemsBgColor = {}, iconUploadButton = {}, uploadListIconSize = 36 } = attributes
+	const { background = {}, padding = {}, border = {}, shadow = {}, headerMargin = {}, titleTypo = {}, descTypo = {}, headerSep = true, listIconColors = {}, listTextTypo = {}, listItemsBgColor = {}, iconUploadButton = {} } = attributes
+
+	// Values printed as they are into the CSS: anything that could end the rule ({ } ; < >, url(), @import) is
+	// removed. Every real width, alignment and colour stays the same. Numbers fall back to the block.json defaults.
+	const alignment = sanitizeCSSValue(attributes.alignment ?? "");
+	const width = sanitizeCSSValue(attributes.width ?? "");
+	const titleColor = sanitizeCSSValue(attributes.titleColor ?? "");
+	const descColor = sanitizeCSSValue(attributes.descColor ?? "");
+	const listTextColor = sanitizeCSSValue(attributes.listTextColor ?? "");
+	const listIconSize = Number.isFinite(attributes.listIconSize) ? attributes.listIconSize : 22;
+	const uploadListIconSize = Number.isFinite(attributes.uploadListIconSize) ? attributes.uploadListIconSize : 36;
 	const { setIconUpload = "" } = iconUploadButton;
 
 	const mainSl = `#${id}`;

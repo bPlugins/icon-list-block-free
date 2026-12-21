@@ -1,0 +1,127 @@
+{
+	"id": "17174",
+	"public_key": "pk_51f816736288458da2dd37c719fd3",
+	"slug": "icon-list-block",
+	"title": "Icon List Block",
+	"money_back_period": 14,
+	"plans": [
+		{
+			"id": "28638",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "No Block Library Dependency",
+					"description": null
+				},
+				{
+					"title": "Comprehensive Customization Options",
+					"description": null
+				},
+				{
+					"title": "Choose your preferred icons",
+					"description": null
+				},
+				{
+					"title": "Unlimited List Items",
+					"description": null
+				},
+				{
+					"title": "URL-Specific List Items",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "28639",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29.99
+				},
+				{
+					"licenses": 3,
+					"lifetime": 79.99
+				},
+				{
+					"licenses": null,
+					"lifetime": 199.99
+				}
+			],
+			"features": [
+				{
+					"title": "No Block Library Dependency",
+					"description": null
+				},
+				{
+					"title": "Comprehensive Customization Options",
+					"description": null
+				},
+				{
+					"title": "Choose your preferred icons",
+					"description": null
+				},
+				{
+					"title": "Custom Upload images",
+					"description": null
+				},
+				{
+					"title": "Unlimited List Items",
+					"description": null
+				},
+				{
+					"title": "Choose Your Preferred Theme",
+					"description": null
+				},
+				{
+					"title": "Background On Your List Item",
+					"description": null
+				},
+				{
+					"title": "URL-Specific List Items",
+					"description": null
+				},
+				{
+					"title": "Hide/Show List Item URL Icon",
+					"description": null
+				},
+				{
+					"title": "Hide/Show List Item Badge",
+					"description": null
+				},
+				{
+					"title": "Badge Title Input Field",
+					"description": null
+				},
+				{
+					"title": "Badge Text Styles",
+					"description": null
+				},
+				{
+					"title": "Badge Text Color & Background",
+					"description": null
+				},
+				{
+					"title": "Icon Animated Pulse Color",
+					"description": null
+				},
+				{
+					"title": "Icon Pulse Blur Background",
+					"description": null
+				},
+				{
+					"title": "Custom Set Grid for themes",
+					"description": null
+				},
+				{
+					"title": "Add Grid Styles",
+					"description": null
+				}
+			]
+		}
+	]
+}

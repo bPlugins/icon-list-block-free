@@ -1,9 +1,9 @@
 {
 	"name": "icon-list-block",
-	"version": "1.0.0",
+	"version": "1.2.13",
 	"description": "Use icons instead of bullets of list.",
 	"author": "Wasek Bellah",
-	"license": "ISC",
+	"license": "GPL-3.0-or-later",
 	"main": "build/index.js",
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",
@@ -13,10 +13,9 @@
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
-		"i18n-pot": "wp i18n make-pot . languages/icon-list.pot --exclude=\"src\" && cp ./languages/icon-list.pot ./languages/icon-list-en_US.po",
+		"i18n-pot": "wp i18n make-pot . languages/icon-list-block.pot --domain=icon-list-block --exclude=src,dashboard,node_modules,tools,.claude,.github",
 		"i18n-json": "wp i18n make-json languages/ --no-purge",
-		"i18n-mo": "wp i18n make-mo languages/",
-		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+		"i18n": "npm run i18n-pot",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"bundle": "npm run lint && npm run build && npm run i18n"
 	},

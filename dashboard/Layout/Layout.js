@@ -1,19 +1,17 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { __ } from '@wordpress/i18n';
 
-import Header from '../../../bpl-tools/Admin/Header';
+import Header from '../../../bpl-tools/Admin/Header/Free';
 
 const navigation = [
-	{ name: 'Welcome', href: '/welcome' },
-	{ name: 'Blocks', href: '/blocks' },
-	{ name: 'Demos', href: '/demos' },
-	{ name: 'Pricing', href: '/pricing' },
-	{ name: 'Feature Comparison', href: '/feature-comparison' },
-	{ name: 'Settings', href: '/settings' }
+	{ name: __('Welcome', 'icon-list-block'), href: '/welcome' },
+	{ name: __('Demos', 'icon-list-block'), href: '/demos' },
+	{ name: __('Pricing', 'icon-list-block'), href: '/pricing' },
+	{ name: __('Feature Comparison', 'icon-list-block'), href: '/feature-comparison' },
+	{ name: __('Settings', 'icon-list-block'), href: '/settings' }
 ];
 
 const Layout = (props) => {
-
-
 	const location = useLocation();
 
 	return <div className='bPlDashboard'>

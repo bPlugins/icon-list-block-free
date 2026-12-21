@@ -1,5 +1,5 @@
 {
-	"apiVersion": 2,
+	"apiVersion": 3,
 	"name": "ilb/icon-list",
 	"title": "Icon List",
 	"description": "Use icons instead of bullets of list.",
@@ -11,7 +11,7 @@
 		"list icon",
 		"feature list"
 	],
-	"textdomain": "icon-list",
+	"textdomain": "icon-list-block",
 	"attributes": {
 		"align": {
 			"type": "string",
@@ -48,7 +48,7 @@
 					"link": "",
 					"badgeTitle": "Popular",
 					"theme6BtnTitle": "action",
-					"uploadIconUrl": "https://i.ibb.co.com/X5kT0kp/facebook.png"
+					"uploadIconUrl": ""
 				},
 				{
 					"icon": {
@@ -60,7 +60,7 @@
 					"link": "",
 					"badgeTitle": "Popular",
 					"theme6BtnTitle": "action",
-					"uploadIconUrl": "https://i.ibb.co.com/PMNw2gY/twitter.png"
+					"uploadIconUrl": ""
 				},
 				{
 					"icon": {
@@ -72,7 +72,7 @@
 					"link": "",
 					"badgeTitle": "Popular",
 					"theme6BtnTitle": "action",
-					"uploadIconUrl": "https://i.ibb.co.com/gwqfvbF/linkedin.png"
+					"uploadIconUrl": ""
 				},
 				{
 					"icon": {
@@ -84,7 +84,7 @@
 					"link": "",
 					"badgeTitle": "Popular",
 					"theme6BtnTitle": "action",
-					"uploadIconUrl": "https://i.ibb.co.com/268pCN9/instagram.png"
+					"uploadIconUrl": ""
 				}
 			]
 		},
@@ -327,9 +327,7 @@
 		"html": false
 	},
 	"example": {
-		"attributes": {
-			"preview": true
-		}
+		"attributes": {}
 	},
 	"editorScript": [
 		"file:./index.js",
@@ -338,7 +336,7 @@
 	"editorStyle": "file:./index.css",
 	"style": [
 		"file:./view.css",
-		"fontAwesome"
+		"icon-list-block-fontawesome"
 	],
 	"render": "file:./render.php",
 	"viewScript": "file:./view.js"

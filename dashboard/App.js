@@ -1,22 +1,21 @@
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-import Welcome from '../../bpl-tools/Admin/Welcome';
+// Free variants (bpl-tools v3.0.0): no Pro plan badge, Pro ad panel or isPremium branches in the bundle.
+import Welcome from '../../bpl-tools/Admin/Welcome/Free';
 import Demos from '../../bpl-tools/Admin/Demos';
-import Pricing from '../../bpl-tools/Admin/Pricing';
-import FeatureCompare from '../../bpl-tools/Admin/FeatureCompare';
-import Activation from '../../bpl-tools/Admin/Activation';
-import OurPlugins from '../../bpl-tools/Admin/OurPlugins';
-import Settings from '../../bpl-tools/Admin/Settings';
-import Blocks from '../../bpl-tools/Admin/Blocks';
+// The Base components take the product data as a prop: the bundled copy (utils/product-17174.json)
+// is used, so the Pricing and Feature Comparison pages make no request to api.bplugins.com.
+import PricingBase from '../../bpl-tools/Admin/Pricing/Base';
+import FeatureCompareBase from '../../bpl-tools/Admin/FeatureCompare/Base';
+import product from './utils/product-17174.json';
+import GoogleFontsSetting from './GoogleFontsSetting';
 
 import Layout from './Layout/Layout';
 import { demoInfo, pricingInfo, welcomeInfo } from './utils/data';
-import useBlocksSettings from './hooks/useBlocksSettings';
-import blocks from './utils/blocks';
 
+// Old bookmarks (#/blocks, #/our-plugins, #/activation) fall through to "*" and open the Welcome page.
 const App = (props) => {
-	const { isPremium, hasPro, adminUrl, action, nonce } = props;
-	const { data, internalStatus, saveToBackend } = useBlocksSettings(action, nonce);
+	const { adminUrl } = props;
 
 	return <Router>
 		<Routes>
@@ -25,27 +24,13 @@ const App = (props) => {
 
 				<Route path='welcome' element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 
-				{/* Block toggle management — always visible */}
-				<Route path='blocks' element={<Blocks
-					{...props}
-					pageTitle='All Blocks'
-					allBlocks={blocks}
-					disabledBlocks={data}
-					status={internalStatus}
-					onChange={saveToBackend}
-				/>} />
-
 				<Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
-				{!isPremium && <Route path='pricing' element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />}
+				<Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={product} />} />
 
-				{!isPremium && <Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />}
+				<Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />
 
-				{hasPro && <Route path='activation' element={<Activation {...props} />} />}
-
-				<Route path='our-plugins' element={<OurPlugins {...props} />} />
-
-				<Route path='settings' element={<Settings {...props} ajaxAction='ilbSaveUninstallOption' />} />
+				<Route path='settings' element={<GoogleFontsSetting {...props} />} />
 
 				<Route path='*' element={<Navigate to='/welcome' replace />} />
 			</Route>

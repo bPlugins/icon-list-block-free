@@ -1,4 +1,4 @@
-.bPlAdminShortcode {
+.iconListBlockAdminShortcode {
   position: relative;
   display: inline-block;
   margin: 0 auto;
@@ -14,7 +14,7 @@
       border-radius: 3px;
   }
 
-  .tooltip {
+  .iconListBlockTooltip {
       visibility: hidden;
       width: 140px;
       background-color: #555;
@@ -43,18 +43,8 @@
       }
   }
 
-  &:hover .tooltip {
+  &:hover .iconListBlockTooltip {
       visibility: visible;
       opacity: 1;
   }
-}
-
-.bPlAdminDetails{
-.slideName{
-  color: green;
-  font-weight: 500;
-}
-.slideTitle{
-  color: red;
-}
 }

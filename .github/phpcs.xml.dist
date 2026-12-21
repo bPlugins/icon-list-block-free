@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<ruleset name="Icon List Block">
+	<description>PHPCS rules for the Icon List Block plugin. The files to check are given on the command line (see .github/workflows/ci.yml).</description>
+
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*.asset.php</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="icon-list-block"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="iconlistblock"/>
+				<element value="IconListBlock"/>
+				<!-- ILB_VERSION, ILB_DIR_URL, ILB_DIR_PATH: aliases kept from 1.2.12 for code that reads them. -->
+				<element value="ILB"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

@@ -1,67 +1,35 @@
-window.copyBPlAdminShortcode = function (postID) {
-  // Get the input element by ID
-  var copyText = document.querySelector('#bPlAdminShortcode-' + postID + ' input');
+import { __ } from '@wordpress/i18n';
 
-  // Select the text field
-  copyText.select();
-  copyText.setSelectionRange(0, 99999); // For mobile devices
+import './post.scss';
 
-  // Copy the text inside the text field
-  document.execCommand("copy");
+// "Icon List" list table: a click on a shortcode copies it (markup printed by IconListBlock_Plugin::manage_custom_column).
+document.addEventListener('click', e => {
+	const input = e.target?.closest?.('.iconListBlockAdminShortcode input');
 
-  // Optional: Provide feedback to the user, e.g., change the tooltip text
-  var tooltip = document.querySelector('#bPlAdminShortcode-' + postID + ' .tooltip');
-  tooltip.innerHTML = "Copied Successfully!";
-}
+	if (!input) {
+		return;
+	}
 
+	const tooltip = input.parentElement.querySelector('.iconListBlockTooltip');
+	const done = () => {
+		if (tooltip) {
+			tooltip.textContent = __('Copied Successfully!', 'icon-list-block');
+			setTimeout(() => {
+				tooltip.textContent = __('Copy To Clipboard', 'icon-list-block');
+			}, 1500);
+		}
+	};
 
-document.addEventListener('DOMContentLoaded', () => {
-  const copyBtn = document.getElementById('ttbCopyBtn');
-  const input = document.getElementById('ttbShortcodeInput');
+	input.select();
+	input.setSelectionRange(0, 99999); // For mobile devices
 
-  if (copyBtn && input) {
-    copyBtn.addEventListener('click', async () => {
-      const shortcode = input.value;
-
-      // Try modern Clipboard API
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(shortcode);
-          showCopiedMessage();
-          return;
-        } catch (err) {
-          console.warn('Clipboard API failed, using fallback.', err);
-          fallbackCopy(shortcode);
-        }
-      } else {
-        fallbackCopy(shortcode);
-      }
-    });
-  }
-
-  function fallbackCopy(text) {
-    const temp = document.createElement('textarea');
-    temp.value = text;
-    document.body.appendChild(temp);
-    temp.select();
-    temp.setSelectionRange(0, 99999);
-    try {
-      document.execCommand('copy');
-      showCopiedMessage();
-    } catch (err) {
-      console.error('Fallback copy failed:', err);
-      alert('Copy failed. Please copy manually.');
-    }
-    document.body.removeChild(temp);
-  }
-
-  function showCopiedMessage() {
-    const originalText = copyBtn.textContent;
-    copyBtn.textContent = '✅ Successfully Copied!';
-    copyBtn.disabled = true;
-    setTimeout(() => {
-      copyBtn.textContent = originalText;
-      copyBtn.disabled = false;
-    }, 2000);
-  }
+	if (window.navigator?.clipboard?.writeText && window.isSecureContext) {
+		window.navigator.clipboard.writeText(input.value).then(done, () => {
+			document.execCommand('copy');
+			done();
+		});
+	} else {
+		document.execCommand('copy');
+		done();
+	}
 });

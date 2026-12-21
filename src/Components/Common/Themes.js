@@ -21,7 +21,7 @@ const Themes = ({ attributes, list, textEl }) => {
 				}
 
 				{
-					"upload" === setIconUpload && <>
+					"upload" === setIconUpload && uploadIconUrl && <>
 						<img src={uploadIconUrl} alt="" />
 					</>
 				}

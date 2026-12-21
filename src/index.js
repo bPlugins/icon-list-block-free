@@ -1,3 +1,6 @@
+// First: the "Load Google Fonts" setting, before any block CSS is built.
+import './utils/googleFonts';
+
 import { registerBlockType } from '@wordpress/blocks';
 
 import metadata from '../src/block.json';

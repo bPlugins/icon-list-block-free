@@ -43,9 +43,9 @@ const Edit = props => {
 			<div className={`${prefix} ${position}`}>
 
 				{isTitle || isDesc ? <div className='header'>
-					{isTitle && <RichText className='title' tagName='h3' value={title} onChange={val => setAttributes({ title: val })} placeholder={__('Title', 'icon-list')} inlineToolbar />}
+					{isTitle && <RichText className='title' tagName='h3' value={title} onChange={val => setAttributes({ title: val })} placeholder={__('Title', 'icon-list-block')} inlineToolbar />}
 
-					{isDesc && <RichText className='description' tagName='p' value={desc} onChange={val => setAttributes({ desc: val })} placeholder={__('Description', 'icon-list')} inlineToolbar />}
+					{isDesc && <RichText className='description' tagName='p' value={desc} onChange={val => setAttributes({ desc: val })} placeholder={__('Description', 'icon-list-block')} inlineToolbar />}
 
 					{isHeaderSep && <span className='separator' />}
 				</div> : null}
@@ -54,7 +54,7 @@ const Edit = props => {
 					{lists?.map((list, index) => {
 						const { text = '' } = list;
 
-						const textEl = <RichText className='text' tagName='p' value={text} onChange={val => updateList('text', val)} placeholder={__('Text', 'icon-list')} inlineToolbar allowedFormats={['core/bold', 'core/italic', 'core/link']} />
+						const textEl = <RichText className='text' tagName='p' value={text} onChange={val => updateList('text', val)} placeholder={__('Text', 'icon-list-block')} inlineToolbar allowedFormats={['core/bold', 'core/italic', 'core/link']} />
 
 
 						return <li key={index} className={`list ${index === activeIndex ? 'ilbNowEditing' : ''}`} onClick={() => setActiveIndex(index)}>
