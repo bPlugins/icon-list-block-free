@@ -14,8 +14,27 @@
 	<config name="testVersion" value="7.4-"/>
 	<config name="minimum_wp_version" value="6.5"/>
 
-	<rule ref="WordPress"/>
+	<rule ref="WordPress">
+		<!-- Style only: the plugin uses short array syntax throughout. Security sniffs (escaping, nonces,
+		     sanitising, SQL) stay on. -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+	</rule>
 	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- index.php is the main plugin file: renaming it would deactivate the plugin for every existing user,
+	     and it must hold both the bootstrap class and the plugin-row function. -->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>*/index\.php$</exclude-pattern>
+	</rule>
+	<rule ref="Universal.Files.SeparateFunctionsFromOO.Mixed">
+		<exclude-pattern>*/index\.php$</exclude-pattern>
+	</rule>
+
+	<!-- ILB_VERSION, ILB_DIR_URL, ILB_DIR_PATH: constants of 1.2.12 and earlier, kept in index.php as aliases
+	     for code that reads them. "ILB" is too short to be accepted as a prefix, so only index.php is exempt. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound">
+		<exclude-pattern>*/index\.php$</exclude-pattern>
+	</rule>
 
 	<rule ref="WordPress.WP.I18n">
 		<properties>
@@ -30,8 +49,6 @@
 			<property name="prefixes" type="array">
 				<element value="iconlistblock"/>
 				<element value="IconListBlock"/>
-				<!-- ILB_VERSION, ILB_DIR_URL, ILB_DIR_PATH: aliases kept from 1.2.12 for code that reads them. -->
-				<element value="ILB"/>
 			</property>
 		</properties>
 	</rule>
