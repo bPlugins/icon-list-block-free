@@ -7,7 +7,8 @@
  *
  * Also removed (version 1.2.13): unquoted and valueless attributes (onclick=…), links whose address is not
  * http(s), mailto, tel, relative or #, and styles that load or run something (url(), expression(), @import,
- * javascript:, and since the release after 1.2.13 also src(), image(), cross-fade(), element() and paint()).
+ * javascript:, and since the release after 1.2.13 also src(), image(), cross-fade(), element() and paint(), and
+ * styles with a CSS escape (backslash) or a var() that is not a WordPress preset colour or size).
  */
 const allowedTags = ['b', 'strong', 'i', 'em', 'span', 'a', 'br'];
 const allowedAttrs = ['style', 'href', 'target', 'rel', 'class'];
@@ -18,7 +19,7 @@ const safeProtocols = ['http', 'https', 'mailto', 'tel'];
 const decodeEntities = (value) => value
 	.replace(/&#x([0-9a-f]+);?/gi, (m, hex) => String.fromCodePoint(parseInt(hex, 16) || 0))
 	.replace(/&#(\d+);?/g, (m, dec) => String.fromCodePoint(parseInt(dec, 10) || 0))
-	.replace(/&(colon|tab|newline|lpar|rpar|sol|period|amp);/gi, (m, name) => ({ colon: ':', tab: '\t', newline: '\n', lpar: '(', rpar: ')', sol: '/', period: '.', amp: '&' })[name.toLowerCase()]);
+	.replace(/&(colon|tab|newline|lpar|rpar|sol|bsol|period|amp);/gi, (m, name) => ({ colon: ':', tab: '\t', newline: '\n', lpar: '(', rpar: ')', sol: '/', bsol: '\\', period: '.', amp: '&' })[name.toLowerCase()]);
 
 const isSafeHref = (value) => {
 	// eslint-disable-next-line no-control-regex
@@ -28,7 +29,17 @@ const isSafeHref = (value) => {
 	return !scheme || safeProtocols.includes(scheme[1].toLowerCase());
 };
 
-const isSafeStyle = (value) => !/(?:url|src|image|image-set|cross-fade|element|paint|expression|-moz-binding|behavior)\s*\(|@import|javascript:|behavior\s*:/i.test(decodeEntities(value).replace(/\\/g, ''));
+// A CSS escape (u\72 l) can spell url( and the like, and a custom property can carry such a value into var():
+// so a style with a backslash, or with a var() other than a WordPress preset (var(--wp--preset--…)), is removed.
+const isSafeStyle = (value) => {
+	const style = decodeEntities(value);
+
+	if (style.includes('\\') || /var\s*\(\s*(?!--wp--preset--)/i.test(style)) {
+		return false;
+	}
+
+	return !/(?:url|src|image|image-set|cross-fade|element|paint|expression|-moz-binding|behavior)\s*\(|@import|javascript:|behavior\s*:/i.test(style);
+};
 
 const isSafeAttr = (name, value) => {
 	switch (name) {

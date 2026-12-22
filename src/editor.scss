@@ -4,6 +4,93 @@ $primaryColor: #4527a4;
 	outline: 2px solid $primaryColor;
 }
 
+// Inspector parts with this plugin's own class names (WordPress.org: no generic class names). The rules are
+// the ones bpl-tools gives .badge, .bplItemTitle, .addItem, .itemAction, .removeItem and .duplicateItem,
+// with the same selectors and specificity, so the panel looks the same.
+.bPlAdvertiseCard .iconListBlockProBadge {
+	background: #146ef5;
+	border-radius: 2px;
+	color: #fff;
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: .5px;
+	margin: 0 0 12px;
+	padding: 2px 8px;
+	text-transform: uppercase;
+}
+
+.bPlPanelBody {
+	.iconListBlockItemTitle {
+		font-size: 12px;
+		font-weight: 700;
+		margin-bottom: 20px;
+		text-transform: none;
+	}
+
+	.iconListBlockAddItem {
+		background: #146ef5;
+		text-align: center;
+
+		button {
+			background: #146ef5;
+			color: #fff;
+			display: flex;
+			justify-content: center;
+			width: 100%;
+
+			&:hover {
+				background: #146ef5 !important;
+				color: #fff;
+			}
+
+			&:focus {
+				box-shadow: none;
+			}
+
+			&:active {
+				color: #fff;
+			}
+
+			.dashicon {
+				color: #fff;
+				font-size: 18px;
+				height: 18px;
+				margin-bottom: -5px;
+				margin-right: 5px;
+				width: 18px;
+			}
+		}
+	}
+
+	.iconListBlockItemAction {
+		.iconListBlockDuplicateItem,
+		.iconListBlockRemoveItem {
+			color: #fff;
+			padding: 5px 10px;
+
+			.dashicon,
+			svg {
+				margin-bottom: -2px;
+				margin-right: 5px;
+			}
+		}
+
+		.iconListBlockRemoveItem {
+			background-color: red;
+
+			.dashicon {
+				font-size: 18px;
+				height: 18px;
+				width: 18px;
+			}
+		}
+
+		.iconListBlockDuplicateItem {
+			background-color: #146ef5;
+		}
+	}
+}
+
 .ilbInspectorInfo {
 	padding: 6px;
 

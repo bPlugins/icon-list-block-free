@@ -13,7 +13,7 @@ Create a list with an icon with this block plugin.
 
 == Description ==
 
-The #1 No-Code Icon List Block Plugin – Trusted by 5000+ Websites Worldwide
+A no-code icon list block for the WordPress block editor.
 
 [**Icon List Block**](https://bplugins.com/products/icon-list-block) | [**Documentation**](https://bplugins.com/docs/icon-list-block/) | [**Pricing**](https://bplugins.com/products/icon-list-block/pricing/) | [**Support**](https://wordpress.org/support/plugin/icon-list-block/) | [**Demo**](https://bplugins.com/products/icon-list-block/#demos)
 
@@ -139,14 +139,14 @@ Please report security bugs found in the source code of the Icon List Block plug
 
 == Screenshots ==
 
-1. Block settings and the default (free) design
+1. The default (free) design
 2. Theme 1 (Pro)
 3. Theme 6 (Pro)
 4. Theme 2 (Pro)
 5. Theme 3 (Pro)
 6. Theme 4 (Pro)
 7. Theme 5 (Pro)
-8. Theme 7 (Pro)
+8. Block settings (free)
 9. Animated Checklist (Pro)
 10. Circular Progress (Pro)
 11. FAQ Accordion (Pro)

@@ -73,9 +73,9 @@ const Settings = ({ attributes, setAttributes, updateList, activeIndex, setActiv
 					<HelpPanel slug='icon-list-block' docsLink='https://bblockswp.com/docs/icon-list-block' />
 
 
-					<PanelBody className='bPlPanelBody addRemoveItems editItem' title={__('Add or Remove Lists', 'icon-list-block')}>
+					<PanelBody className='bPlPanelBody' title={__('Add or Remove Lists', 'icon-list-block')}>
 						{null !== activeIndex && <>
-							<h3 className='bplItemTitle'>{sprintf(
+							<h3 className='iconListBlockItemTitle'>{sprintf(
 								/* translators: %d: Number of the list item being edited. */
 								__('List item %d:', 'icon-list-block'),
 								activeIndex + 1
@@ -116,14 +116,14 @@ const Settings = ({ attributes, setAttributes, updateList, activeIndex, setActiv
 						
 
 
-							<PanelRow className='itemAction mt20 mb15'>
-								{1 < lists?.length && <Button className='removeItem' label={__('Remove', 'icon-list-block')} onClick={removeList} ><Dashicon icon='no' />{__('Remove', 'icon-list-block')}</Button>}
+							<PanelRow className='iconListBlockItemAction mt20 mb15'>
+								{1 < lists?.length && <Button className='iconListBlockRemoveItem' label={__('Remove', 'icon-list-block')} onClick={removeList} ><Dashicon icon='no' />{__('Remove', 'icon-list-block')}</Button>}
 
-								<Button className='duplicateItem' label={__('Duplicate', 'icon-list-block')} onClick={duplicateList} >{gearIcon}{__('Duplicate', 'icon-list-block')}</Button>
+								<Button className='iconListBlockDuplicateItem' label={__('Duplicate', 'icon-list-block')} onClick={duplicateList} >{gearIcon}{__('Duplicate', 'icon-list-block')}</Button>
 							</PanelRow>
 						</>}
 
-						<div className='addItem'>
+						<div className='iconListBlockAddItem'>
 							<Button label={__('Add New List', 'icon-list-block')} onClick={addList}><Dashicon icon='plus' />{__('Add New List', 'icon-list-block')}</Button>
 						</div>
 					</PanelBody>
